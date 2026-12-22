@@ -33,7 +33,7 @@
 ## `> whoami`
 
 ```yaml
-operator: Mohammed Uzair Shaikh
+operator: Uzair Shaikh
 role: AI Security Engineer · Threat Intelligence Analyst · PQC Researcher
 location: Mumbai, India
 clearance: UNCLASSIFIED // TLP:CLEAR
