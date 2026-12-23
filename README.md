@@ -37,11 +37,11 @@ operator: Uzair Shaikh
 role: AI Security Engineer · Threat Intelligence Analyst · PQC Researcher
 location: Mumbai, India
 clearance: UNCLASSIFIED // TLP:CLEAR
-education: B.Sc. (Hons.) AIML — University of Mumbai [2025–2029]
+education: B.Sc. AIML — University of Mumbai [2025–2028]
            Diploma in AIML Engineering               [2022–2025]
 
 focus_areas:
-  - Post-Quantum Cryptography (ML-KEM / FIPS 203)
+  - Cryptographic Discovery & PQC Migration Planning (CBOM)
   - Cyber Threat Intelligence & OSINT
   - Adversarial AI & LLM Security
   - Zero-Trust Infrastructure Design
@@ -79,7 +79,7 @@ motto: "The quantum future isn't coming — it's already being harvested."
 |            Medal            | Project                              | Issued By                       |   Year   |
 | :-------------------------: | ------------------------------------ | ------------------------------- | :------: |
 |    🥉 **2nd Runner Up**     | QuMail — Quantum-Secure Email Client | HackToon 1.0, AIKTC             | Mar 2026 |
-| 🎖️ **Top 8 / 1,000+ Teams** | Quantum-AI Hybrid Defense System     | Aavishkar, University of Mumbai | Dec 2025 |
+|      🏅 **Top 8**      | Quantum-AI Hybrid Defense System | Aavishkar Research Convention (UG Engg/Tech)  | Dec 2025 |
 
 > _The Aavishkar project was independently rated at **Graduate / PhD level** for research maturity and novel hardware-seeded quantum integration — competing across all Engineering & Technology teams of Mumbai University._
 
@@ -95,39 +95,42 @@ motto: "The quantum future isn't coming — it's already being harvested."
 
 <!-- ─── PROJECT 1: QuMail ─── -->
 <details open>
-<summary><b>📧 QuMail — Quantum-Secure Email Client</b> &nbsp;|&nbsp; <code>Public</code> &nbsp;<a href="https://github.com/uzx-02/QuMail">→ View Repo</a></summary>
+<summary><b>📧 QuMail — Post-Quantum End-to-End Encrypted Gmail Client</b> &nbsp;|&nbsp; <code>Public · Research Preview</code> &nbsp;<a href="https://github.com/uzx-02/QuMail">→ View Repo</a></summary>
 
 <br/>
 
-> _Open-source PQC implementation for civilian communications, aligned with **ISRO Problem Statement PS 25179** and India's CII PQC deadline of Dec 31, 2028._
+> _Open-source hybrid post-quantum email encryption (**AGPL-3.0**, unaudited research preview) so small groups can keep their existing Gmail accounts without switching providers._
 
-**QuMail adds a transparent post-quantum encryption layer to Gmail & Yahoo — zero changes required from recipients.**
+**QuMail adds on-device OpenPGP/MIME encryption (RFC 9980) on top of Gmail. Each group hosts its own lightweight key directory and Google OAuth client — the project hosts nothing.**
 
 **Architecture Flow:**
 
 ```mermaid
 graph LR
-    A([📤 Sender]) -->|KME Request| B{Virtual KME Node\nETSI GS QKD 014}
-    B -->|256-bit Quantum Key| C[[TQR Encrypt\nML-KEM FIPS 203\nAES-256-GCM]]
-    C -->|MIME Wrap + OAuth2| D[(SMTP Relay\nGmail · Yahoo)]
-    D -->|IMAP Fetch| E([📥 Recipient])
-    E -->|KME Lookup| F[[TQR Decrypt]]
-    F --> G([✅ Plaintext Inbox])
+    A(["📤 Sender<br/>(QuMail)"]) -->|"Lookup + Key Pinning"| B{"Group Server<br/>(Cloudflare Worker + D1)"}
+    B -->|"Public Keys"| A
+    A -->|"RFC 9980 Seal<br/>ML-KEM-768 + X25519<br/>ML-DSA-65 + Ed25519"| C["Gmail<br/>(OpenPGP/MIME)"]
+    C -->|"Fetch + Verify"| D(["📥 Recipient<br/>(QuMail)"])
+    D -->|"On-Device Decrypt<br/>AES-256-GCM"| E(["✅ Plaintext Message"])
 
     style A fill:#003333,color:#e0ffff,stroke:#008080
-    style G fill:#003333,color:#e0ffff,stroke:#008080
+    style E fill:#003333,color:#e0ffff,stroke:#008080
     style B fill:#001a1a,color:#00cccc,stroke:#008080
     style C fill:#001a1a,color:#00cccc,stroke:#008080
-    style F fill:#001a1a,color:#00cccc,stroke:#008080
+    style D fill:#001a1a,color:#00cccc,stroke:#008080
 ```
 
-| Layer                    | Technology              | Standard        |
-| ------------------------ | ----------------------- | --------------- |
-| **Tier 1 — Quantum OTP** | Quantum One-Time Pad    | Custom          |
-| **Tier 2 — Symmetric**   | QKD-seeded AES-256-GCM  | NIST            |
-| **Tier 3 — PQC KEM**     | ML-KEM (Kyber)          | FIPS 203        |
-| **Key Infrastructure**   | Virtual KME + Cloud Run | ETSI GS QKD 014 |
+| Layer | Technology | Standard |
+| --- | --- | --- |
+| **Hybrid Encryption** | ML-KEM-768 + X25519 + AES-256-GCM | RFC 9980 / FIPS 203 |
+| **Hybrid Signatures** | ML-DSA-65 + Ed25519 | RFC 9980 / FIPS 204 |
+| **Mail Provider** | Gmail (bring-your-own Google Desktop OAuth) | OAuth 2.0 + PKCE |
+| **Clients** | Windows (Python, React/WebView2, Rust) · Android (Expo, Kotlin, Rust JNI) | Bidirectional rPGP interop |
+| **Key Directory** | Self-hosted Cloudflare Worker + D1 | Key pinning + PoP enrollment |
 
+<sub><i>Unaudited research preview — not for sensitive communication. Signed invitations and key transparency are on the roadmap to replace trust-on-first-use at initial contact.</i></sub>
+
+🏅 **Top 15, Aavishkar 2026 (UG Engg/Tech)**
 🏆 **2nd Runner Up — HackToon 1.0, AIKTC**
 
 </details>
